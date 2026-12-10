@@ -42,9 +42,9 @@ The following focuses on the WSL2 recommended method.
 
 ### Download
 
-From Windows Terminal, open Ubuntu and download the latest Ansible Playbooks for SAP from [github.com/sap-linuxlab/ansible.playbooks_for_sap/releases](https://github.com/sap-linuxlab/ansible.playbooks_for_sap/releases)
+From Windows Terminal, open Ubuntu and download the latest Ansible Playbooks for SAP from [github.com/SUSE/ansible.playbooks_for_sap/releases](https://github.com/SUSE/ansible.playbooks_for_sap/releases)
 
-For example, `mkdir -p run_playbooks && cd run_playbooks && curl -L https://github.com/sap-linuxlab/ansible.playbooks_for_sap/archive/refs/tags/1.0.0.zip | tar -xzv`
+For example, `mkdir -p run_playbooks && cd run_playbooks && curl -L https://github.com/SUSE/ansible.playbooks_for_sap/archive/refs/tags/1.0.0.zip | tar -xzv`
 
 ### Execute an Ansible Playbook
 
@@ -99,7 +99,7 @@ Use the left-side icon list to open `Remote Explorer`, and under 'WSL Targets' w
 
 Thereafter, the bottom left corner will show 'Ubuntu' after a few minutes upon opening VS Code each time.
 
-From the VS Code Integrated Terminal (CTRL + J), all Linux commands can now be used from the Windows host machine. For example, `mkdir -p code_repos && cd code_repos && git clone https://github.com/sap-linuxlab/ansible.playbooks_for_sap` will pull from GitHub.
+From the VS Code Integrated Terminal (CTRL + J), all Linux commands can now be used from the Windows host machine. For example, `mkdir -p code_repos && cd code_repos && git clone https://github.com/SUSE/ansible.playbooks_for_sap` will pull from GitHub.
 
 Once the code repo directories exist inside Ubuntu, the directories can be directly opened in VS Code by using 'Explorer' at top of the left-side panel of VS Code (or using CTRL + SHIFT + E), under the 'Connected to remote.' then click 'Open Folder' to choose from a list of directories inside Ubuntu and click 'OK'.
 

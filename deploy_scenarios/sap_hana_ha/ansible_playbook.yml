@@ -177,7 +177,7 @@
 
     - name: Execute Ansible Role sap_vm_provision
       ansible.builtin.include_role:
-        name: community.sap_infrastructure.sap_vm_provision
+        name: suse.sap_infrastructure.sap_vm_provision
       when:
         - sap_vm_provision_iac_type in ['ansible', 'ansible_to_terraform']
         - sap_vm_provision_iac_platform != 'existing_hosts'
@@ -213,14 +213,14 @@
 
     - name: Execute Ansible Role sap_vm_temp_vip
       ansible.builtin.include_role:
-        name: community.sap_infrastructure.sap_vm_temp_vip
+        name: suse.sap_infrastructure.sap_vm_temp_vip
 
 
     # Use inventory_hostname_short to retrieve host specification from the dictionary.
     # While ansible_facts['hostname'] will work for Ansible only, using Ansible>Terraform may see ansible_facts['hostname'] as 'localhost' and fail
     - name: Execute Ansible Role sap_storage_setup
       ansible.builtin.include_role:
-        name: community.sap_install.sap_storage_setup
+        name: suse.sap_install.sap_storage_setup
       vars:
         sap_playbook_host_dictionary_hostname:
           "{{ lookup('ansible.builtin.vars', 'sap_vm_provision_' + sap_vm_provision_iac_platform
@@ -245,7 +245,7 @@
 
         - name: Execute Ansible Role sap_maintain_etc_hosts for existing_hosts  # noqa: no-tabs
           ansible.builtin.import_role:
-            name: community.sap_install.sap_maintain_etc_hosts
+            name: suse.sap_install.sap_maintain_etc_hosts
           vars:
             sap_maintain_etc_hosts_delimiter: "\t"
             sap_maintain_etc_hosts_domain: "{{ sap_domain }}"
@@ -260,7 +260,7 @@
 
         - name: Execute Ansible Role sap_maintain_etc_hosts for existing_hosts - HA  # noqa: no-tabs
           ansible.builtin.import_role:
-            name: community.sap_install.sap_maintain_etc_hosts
+            name: suse.sap_install.sap_maintain_etc_hosts
           vars:
             sap_maintain_etc_hosts_delimiter: "\t"
             sap_maintain_etc_hosts_domain: "{{ sap_domain }}"
@@ -375,11 +375,11 @@
 
     - name: Execute Ansible Role sap_general_preconfigure
       ansible.builtin.include_role:
-        name: community.sap_install.sap_general_preconfigure
+        name: suse.sap_install.sap_general_preconfigure
 
     - name: Execute Ansible Role sap_hana_preconfigure
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hana_preconfigure
+        name: suse.sap_install.sap_hana_preconfigure
 
 
 - name: Ansible Play for appending temporary Virtual IP (VIP) after pre-configuration and reboot of hosts
@@ -391,7 +391,7 @@
 
     - name: Execute Ansible Role sap_vm_temp_vip
       ansible.builtin.include_role:
-        name: community.sap_infrastructure.sap_vm_temp_vip
+        name: suse.sap_infrastructure.sap_vm_temp_vip
 
 
 #### Begin SAP software installations ####
@@ -404,7 +404,7 @@
 
     - name: Execute Ansible Role sap_install_media_detect
       ansible.builtin.include_role:
-        name: community.sap_install.sap_install_media_detect
+        name: suse.sap_install.sap_install_media_detect
       vars:
         sap_install_media_detect_swpm: false
         sap_install_media_detect_hostagent: true
@@ -415,7 +415,7 @@
 
     - name: Execute Ansible Role sap_hana_install
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hana_install
+        name: suse.sap_install.sap_hana_install
 
     # Set variable for all nodes in the SAP HANA scale-up HA cluster configuration
     # Use definition of Virtual IP (VIP) and variables from Ansible Inventory groups
@@ -437,14 +437,14 @@
     # Execute setup of SAP HANA System Replication (HSR) with 2 nodes
     - name: Execute Ansible Role sap_ha_install_hana_hsr
       ansible.builtin.include_role:
-        name: community.sap_install.sap_ha_install_hana_hsr
+        name: suse.sap_install.sap_ha_install_hana_hsr
       vars:
         sap_ha_install_hana_hsr_cluster_nodes: "{{ sap_hana_cluster_nodes }}"
 
     # Execute setup of SAP HANA scale-up HA cluster
     - name: Execute Ansible Role sap_ha_pacemaker_cluster
       ansible.builtin.include_role:
-        name: community.sap_install.sap_ha_pacemaker_cluster
+        name: suse.sap_install.sap_ha_pacemaker_cluster
       vars:
         sap_ha_pacemaker_cluster_cluster_name: "{{ sap_system_hana_cluster_name }}"
         sap_ha_pacemaker_cluster_hacluster_user_password: "{{ sap_system_hana_hacluster_user_password }}"
@@ -469,7 +469,7 @@
 
     - name: Execute Ansible Role sap_vm_provision
       ansible.builtin.include_role:
-        name: community.sap_infrastructure.sap_vm_provision
+        name: suse.sap_infrastructure.sap_vm_provision
       vars:
         sap_vm_provision_iac_post_deployment: true
       when: sap_vm_provision_iac_type == "ansible"

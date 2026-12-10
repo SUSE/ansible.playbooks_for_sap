@@ -177,7 +177,7 @@
 
     - name: Execute Ansible Role sap_vm_provision
       ansible.builtin.include_role:
-        name: community.sap_infrastructure.sap_vm_provision
+        name: suse.sap_infrastructure.sap_vm_provision
       when:
         - sap_vm_provision_iac_type in ['ansible', 'ansible_to_terraform']
         - sap_vm_provision_iac_platform != 'existing_hosts'
@@ -215,7 +215,7 @@
     # While ansible_facts['hostname'] will work for Ansible only, using Ansible>Terraform may see ansible_facts['hostname'] as 'localhost' and fail
     - name: Execute Ansible Role sap_storage_setup
       ansible.builtin.include_role:
-        name: community.sap_install.sap_storage_setup
+        name: suse.sap_install.sap_storage_setup
       vars:
         sap_playbook_host_dictionary_hostname:
           "{{ lookup('ansible.builtin.vars', 'sap_vm_provision_' + sap_vm_provision_iac_platform
@@ -275,15 +275,15 @@
 
     - name: Execute Ansible Role sap_general_preconfigure
       ansible.builtin.include_role:
-        name: community.sap_install.sap_general_preconfigure
+        name: suse.sap_install.sap_general_preconfigure
 
     - name: Execute Ansible Role sap_netweaver_preconfigure
       ansible.builtin.include_role:
-        name: community.sap_install.sap_netweaver_preconfigure
+        name: suse.sap_install.sap_netweaver_preconfigure
 
     - name: Execute Ansible Role sap_hana_preconfigure
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hana_preconfigure
+        name: suse.sap_install.sap_hana_preconfigure
 
 
 #### Begin SAP software installations ####
@@ -296,7 +296,7 @@
 
     - name: Execute Ansible Role sap_install_media_detect
       ansible.builtin.include_role:
-        name: community.sap_install.sap_install_media_detect
+        name: suse.sap_install.sap_install_media_detect
       vars:
         sap_install_media_detect_swpm: false
         sap_install_media_detect_hostagent: true
@@ -307,7 +307,7 @@
 
     - name: Execute Ansible Role sap_hana_install
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hana_install
+        name: suse.sap_install.sap_hana_install
 
 
 - name: Ansible Play for SAP NetWeaver Application Server installation - ABAP Central Services (ASCS), Database Load, Primary Application Server (PAS)
@@ -319,7 +319,7 @@
 
     - name: Execute Ansible Role sap_install_media_detect
       ansible.builtin.include_role:
-        name: community.sap_install.sap_install_media_detect
+        name: suse.sap_install.sap_install_media_detect
       vars:
         sap_install_media_detect_swpm: true
         sap_install_media_detect_hostagent: true
@@ -331,6 +331,6 @@
 
     - name: Execute Ansible Role sap_swpm
       ansible.builtin.include_role:
-        name: community.sap_install.sap_swpm
+        name: suse.sap_install.sap_swpm
       vars:
         sap_swpm_templates_product_input: "{{ sap_software_product }}"

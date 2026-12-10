@@ -28,9 +28,9 @@ The following guidance describes how to execute an Ansible Playbook, and optiona
 
 ### Download
 
-From iTerm or the macOS default Terminal, download the latest Ansible Playbooks for SAP from [github.com/sap-linuxlab/ansible.playbooks_for_sap/releases](https://github.com/sap-linuxlab/ansible.playbooks_for_sap/releases)
+From iTerm or the macOS default Terminal, download the latest Ansible Playbooks for SAP from [github.com/SUSE/ansible.playbooks_for_sap/releases](https://github.com/SUSE/ansible.playbooks_for_sap/releases)
 
-For example, `mkdir -p ~/run_playbooks && cd ~/run_playbooks && curl -L https://github.com/sap-linuxlab/ansible.playbooks_for_sap/archive/refs/tags/1.0.0.zip | tar -xzv`
+For example, `mkdir -p ~/run_playbooks && cd ~/run_playbooks && curl -L https://github.com/SUSE/ansible.playbooks_for_sap/archive/refs/tags/1.0.0.zip | tar -xzv`
 
 ### Execute an Ansible Playbook
 

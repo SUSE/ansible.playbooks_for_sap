@@ -33,7 +33,7 @@ The Ansible Playbooks for SAP offer several key benefits:
 - Existing hosts without provisioning
 
 #### Microsoft Azure: Reliability Disclaimer
-Due to ongoing reliability issues with the Ansible Collection `azure.azcollection` (which is a core dependency of the `community.sap_infrastructure` collection), these playbooks are provided on a **best effort** basis for Microsoft Azure deployments.
+Due to ongoing reliability issues with the Ansible Collection `azure.azcollection` (which is a core dependency of the `suse.sap_infrastructure` collection), these playbooks are provided on a **best effort** basis for Microsoft Azure deployments.
 
 The reliability issues with the Ansible Collection for Microsoft Azure are due to underlying Python Packages for MS Azure and MS Azure API Schema versions across Regions. More details are below:
 

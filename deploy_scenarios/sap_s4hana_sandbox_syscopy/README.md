@@ -42,7 +42,7 @@ Upon successful execution, this Ansible Playbook will provision the following ho
 
 
 ## Playbook Execution
-Before running the playbook, please read the main [README](https://github.com/sap-linuxlab/ansible.playbooks_for_sap/blob/main/README.md) for detailed instructions, prerequisites, and best practices.
+Before running the playbook, please read the main [README](https://github.com/SUSE/ansible.playbooks_for_sap/blob/main/README.md) for detailed instructions, prerequisites, and best practices.
 
 In addition, this playbook requires an existing NFS with the SAP HANA complete data backup files.
 
