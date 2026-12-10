@@ -1,9 +1,9 @@
 ---
-# Job flow: prepare-transform -> (ansible-lint, sanity-supported) -> publish
+# Job flow: prepare-transform -> (ansible-lint) -> publish
 #
 # Only prepare-transform touches upstream code, and it publishes nothing. It hands
 # the result to the other jobs as a git bundle artifact, and only publish pushes.
-# The lint and sanity checks must stay equal to, or stricter than, upstream CI,
+# The lint check must stay equal to, or stricter than, upstream CI,
 # see "When upstream changes its checks" in DEV_NOTES.md.
 name: Sync Upstream and Transform Downstream
 
@@ -101,12 +101,12 @@ jobs:
 
             echo "new_tag=$downstream_tag" >> "$GITHUB_OUTPUT"
             echo "new_branch=$branch" >> "$GITHUB_OUTPUT"
-            break  # Process one tag per run so lint/sanity gate each tag cleanly
+            break  # Process one tag per run so lint gate each tag cleanly
           done
 
       # Uploads the git bundle as a workflow artifact.
       # NOTE: Every job runs on its own runner, so the transformed branch and tag
-      #       would be lost when this job ends. The lint, sanity and publish jobs
+      #       would be lost when this job ends. The lint and publish jobs
       #       download this artifact to get them.
       - name: Upload transformed bundle
         if: steps.transform.outputs.new_tag != ''
@@ -140,9 +140,9 @@ jobs:
   # Ansible Playbooks do not contain Ansible Sanity tests,
   # because playbooks need to be only validated with Ansible Lint.
 
-  # Nothing is pushed before lint and sanity passed. A dry run stops here.
+  # Nothing is pushed before lint passed. A dry run stops here.
   publish:
-    needs: [prepare-transform, ansible-lint, sanity-supported]
+    needs: [prepare-transform, ansible-lint]
     if: needs.prepare-transform.outputs.new_tag != '' && inputs.dry_run != true
     runs-on: ubuntu-latest
     permissions:
