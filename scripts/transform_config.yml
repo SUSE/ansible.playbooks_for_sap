@@ -22,9 +22,6 @@ changes:
       - "special_actions"
       # Upstream workflows must not be pushed: GITHUB_TOKEN is refused for '.github/workflows'.
       - ".github/workflows"
-      # Remove paths that are usually removed with build_ignore in galaxy.yml
-      # NOTE: File .ansible-lint must remain for Ansible Lint workflow.
-      - ".git*"
 
 
   - type: replace_text
@@ -37,8 +34,6 @@ changes:
       - find: "github.com/sap-linuxlab/ansible.playbooks_for_sap"
         replace: "github.com/SUSE/ansible.playbooks_for_sap"
       # NOTE: community.sap_launchpad will remain as is, because namespace is not changed.
-      - find: "`community.sap_install`"
-        replace: "`suse.sap_install`"
       - find: "`community.sap_infrastructure`"
         replace: "`suse.sap_infrastructure`"
 
