@@ -159,6 +159,20 @@ jobs:
           EOF
           fi
 
+      # NOTE: The transformed playbooks call roles from the 'suse' namespace, which is not published on Galaxy.
+      #       Install the 'community' collections and link them into the 'suse' namespace, so that
+      #       ansible-lint can find the roles. Relative links resolve from the directory of the link.
+      - name: Link downstream collection namespaces
+        run: |
+          ansible-galaxy collection install -r ./requirements.yml
+          base="$HOME/.ansible/collections/ansible_collections"
+          mkdir -p "$base/suse"
+          for name in sap_install sap_infrastructure; do
+            ln -sfn "../community/$name" "$base/suse/$name"
+            readlink -f "$base/suse/$name"
+            ls "$base/suse/$name/roles"
+          done
+
       - uses: ansible/ansible-lint@v26
         with:
           requirements_file: ./requirements.yml
