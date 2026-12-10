@@ -1,0 +1,64 @@
+---
+# Configuration file for changes before build.
+
+# Types of available options for transformation:
+# - remove_paths - Removes the specified files or directories.
+# - remove_lines - Removes lines matching the patterns from the files matching specified glob patterns.
+# - replace_text - Replaces text in files matching specified glob patterns.
+# - update_yaml_key - Updates a specific key's value in the specified YAML files matching specified glob patterns.
+# - append_yaml_list - Appends a new item to a list in the specified YAML files matching specified glob patterns.
+# - set_yaml_value - Sets or replaces a specific key's value in the specified YAML files matching specified glob patterns.
+# - remove_yaml_list_items - Removes specific items from a list in the specified YAML files matching specified glob patterns.
+
+# NOTE: Put the comment of a change directly under its 'type:' line, never above the '- type:' line.
+#       A comment above '- type:' is attached to the last value of the previous change. When that
+#       value is written into a YAML file ('value' or 'new_item'), the comment is copied there too.
+
+changes:
+
+  - type: remove_paths
+    paths:
+      # Remove special_actions directory.
+      - "special_actions"
+      # Upstream workflows must not be pushed: GITHUB_TOKEN is refused for '.github/workflows'.
+      - ".github/workflows"
+      # Remove paths that are usually removed with build_ignore in galaxy.yml
+      # NOTE: File .ansible-lint must remain for Ansible Lint workflow.
+      - ".git*"
+
+
+  - type: replace_text
+    # Replace GitHub URL.
+    files:
+      - "README.md"
+      - "*/*/README.md"
+      - "docs/*.md"
+    replacements:
+      - find: "github.com/sap-linuxlab/ansible.playbooks_for_sap"
+        replace: "github.com/SUSE/ansible.playbooks_for_sap"
+      # NOTE: community.sap_launchpad will remain as is, because namespace is not changed.
+      - find: "`community.sap_install`"
+        replace: "`suse.sap_install`"
+      - find: "`community.sap_infrastructure`"
+        replace: "`suse.sap_infrastructure`"
+
+  - type: replace_text
+    # Replace module names in playbooks.
+    files:
+      - "deploy_scenarios/*/ansible_playbook.yml"
+    replacements:
+      - find: "name: community\\.sap_install\\."
+        replace: "name: suse.sap_install."
+      - find: "name: community\\.sap_infrastructure\\."
+        replace: "name: suse.sap_infrastructure."
+
+  - type: remove_yaml_list_items
+    # This is used to remove specific collections from ansible_requirements.yml.
+    files:
+      - "deploy_scenarios/*/ansible_requirements.yml"
+    list_key: "collections"
+    items_to_remove:
+      - name: "fedora.linux_system_roles"
+      - name: "community.sap_install"
+      - name: "community.sap_launchpad"
+      - name: "community.sap_infrastructure"
